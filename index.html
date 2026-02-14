@@ -1,0 +1,168 @@
+import React, { useState } from 'react';
+import { Heart, CloudRain, ArrowRight, HeartHandshake, Sparkles, Lock } from 'lucide-react';
+
+const App = () => {
+  const [scene, setScene] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(false);
+  const [kissInput, setKissInput] = useState('');
+  const [error, setError] = useState(false);
+
+  const changeScene = (newScene) => {
+    setIsAnimating(true);
+    setTimeout(() => {
+      setScene(newScene);
+      setIsAnimating(false);
+    }, 800);
+  };
+
+  const checkKiss = () => {
+    const validKisses = ['مح', 'محح', 'ممحح', 'ممححح', 'اموح', 'مواح'];
+    if (validKisses.includes(kissInput.trim())) {
+      changeScene(4);
+    } else {
+      setError(true);
+      setKissInput('');
+      setTimeout(() => setError(false), 2000);
+    }
+  };
+
+  return (
+    <div className={`min-h-screen transition-all duration-1000 ease-in-out flex flex-col items-center justify-center p-6 text-center overflow-hidden
+      ${scene === 0 ? 'bg-black text-gray-400' : ''}
+      ${scene === 1 ? 'bg-[#0f172a] text-blue-100' : ''}
+      ${scene === 2 ? 'bg-[#1e1b4b] text-pink-100' : ''}
+      ${scene === 3 ? 'bg-[#f8fafc] text-slate-900' : ''}
+      ${scene === 4 ? 'bg-gradient-to-br from-red-600 to-rose-500 text-white' : ''}
+    `}>
+      
+      {/* Cinematic Transition Overlay */}
+      <div className={`fixed inset-0 bg-black z-50 transition-opacity duration-1000 pointer-events-none ${isAnimating ? 'opacity-100' : 'opacity-0'}`} />
+
+      {/* Scene 0: The Deep Sadness */}
+      {scene === 0 && (
+        <div className="animate-in fade-in zoom-in duration-1000">
+          <CloudRain size={80} className="mx-auto mb-6 opacity-30 animate-bounce" />
+          <h1 className="text-5xl font-extrabold mb-6 tracking-tighter text-white">الدنيا سودة بعيني..</h1>
+          <p className="text-2xl mb-10 font-light italic">"من زعلتي يا زينب، حتى بغداد ضواها انطفى.."</p>
+          <button 
+            onClick={() => changeScene(1)}
+            className="px-12 py-4 bg-white text-black font-bold rounded-full hover:scale-105 active:scale-95 transition-all"
+          >
+            ادخلي لقلبي <ArrowRight className="inline-block mr-2" />
+          </button>
+        </div>
+      )}
+
+      {/* Scene 1: The Iraqi Atab */}
+      {scene === 1 && (
+        <div className="animate-in slide-in-from-right duration-1000 max-w-2xl">
+          <h2 className="text-4xl font-bold mb-8 text-blue-400">يا بعد روحي وهلي</h2>
+          <p className="text-2xl leading-relaxed mb-10 px-4">
+            "تدري الزعل ما يلوك لوجهج الحلو.. إنتي شمعة بيتي وضوه عيوني، شلون يطاوعج قلبج ننام وإحنا متباعدين؟"
+          </p>
+          <button 
+            onClick={() => changeScene(2)}
+            className="bg-blue-600 hover:bg-blue-500 text-white px-12 py-4 rounded-2xl font-bold shadow-lg transition-all"
+          >
+            اسمعيني بعد..
+          </button>
+        </div>
+      )}
+
+      {/* Scene 2: The Apology */}
+      {scene === 2 && (
+        <div className="animate-in zoom-in-up duration-1000 max-w-md">
+          <Heart size={100} fill="#ec4899" className="mx-auto mb-8 text-pink-500 animate-pulse" />
+          <h2 className="text-4xl font-black mb-6">آسف وحقج عليّ</h2>
+          <p className="text-xl mb-10 leading-loose">
+            "لو أدري الوجع يمسج، جان شلته بصدري ولا خليتج تضوجين ثانية وحدة. زينب، إنتي العشق الصافي."
+          </p>
+          <button 
+            onClick={() => changeScene(3)}
+            className="bg-pink-600 hover:bg-pink-500 text-white px-10 py-4 rounded-full font-bold transition-transform"
+          >
+            آخر مرحلة..
+          </button>
+        </div>
+      )}
+
+      {/* Scene 3: The Challenge (The Kiss) */}
+      {scene === 3 && (
+        <div className="animate-in fade-in duration-1000 bg-white p-12 rounded-[40px] shadow-2xl border-t-8 border-rose-600 max-w-sm w-full">
+          <div className="mb-6 inline-block p-4 bg-rose-50 rounded-2xl">
+            <Lock size={40} className="text-rose-600" />
+          </div>
+          <h2 className="text-3xl font-black mb-8 text-slate-800">قفل الصلح</h2>
+          
+          <div className="space-y-8">
+            <div className="relative">
+                <label className="block text-right text-lg font-bold text-slate-700 mb-4 mr-2">بوسني</label>
+                <input 
+                  type="text" 
+                  value={kissInput}
+                  onChange={(e) => setKissInput(e.target.value)}
+                  className={`w-full px-6 py-5 bg-slate-100 border-2 rounded-2xl outline-none text-center text-2xl transition-all ${error ? 'border-red-500 animate-shake' : 'border-transparent focus:border-rose-500'}`}
+                  autoFocus
+                />
+            </div>
+            
+            <button 
+              onClick={checkKiss}
+              className="w-full bg-rose-600 hover:bg-rose-700 text-white py-5 rounded-2xl text-xl font-black shadow-lg shadow-rose-200 transition-all active:scale-95 flex items-center justify-center gap-3"
+            >
+              فتح القفل <HeartHandshake />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Scene 4: The Grand Finale */}
+      {scene === 4 && (
+        <div className="animate-in zoom-in duration-1000 relative">
+          <Sparkles size={150} className="text-yellow-200 absolute -top-24 left-1/2 -translate-x-1/2 opacity-40 animate-spin-slow" />
+          <h1 className="text-7xl font-black mb-8 drop-shadow-2xl">فدوة لقلبج! ❤️</h1>
+          <p className="text-3xl mb-12 font-medium">رجعت الروح لجسدي يا زينب</p>
+          
+          <div className="bg-white/10 backdrop-blur-2xl p-10 rounded-[40px] border border-white/20 shadow-2xl max-w-xl mx-auto">
+             <p className="text-2xl leading-relaxed italic">
+               "أوعدج كدام الله وخلقه، ما أخلي الدمعة تنزل من عيونج، وما يفرقنا إلا الموت. إنتي ملكتي وملاكي وعمري كله."
+             </p>
+          </div>
+
+          <div className="mt-12 flex justify-center gap-6">
+             {[1, 2, 3].map((i) => (
+               <div key={i} className="bg-white text-rose-600 p-5 rounded-full animate-bounce shadow-xl" style={{ animationDelay: `${i * 0.2}s` }}>
+                  <Heart fill="currentColor" size={35} />
+               </div>
+             ))}
+          </div>
+        </div>
+      )}
+
+      <style dangerouslySetInnerHTML={{ __html: `
+        @import url('https://fonts.googleapis.com/css2?family=Changa:wght@400;700;800&display=swap');
+        body { font-family: 'Changa', sans-serif; direction: rtl; }
+        
+        @keyframes spin-slow {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+          animation: spin-slow 15s linear infinite;
+        }
+
+        @keyframes shake {
+          0%, 100% { transform: translateX(0); }
+          25% { transform: translateX(-10px); }
+          75% { transform: translateX(10px); }
+        }
+        .animate-shake {
+          animation: shake 0.2s ease-in-out 0s 2;
+        }
+      `}} />
+    </div>
+  );
+};
+
+export default App;
+

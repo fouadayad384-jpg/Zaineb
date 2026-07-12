@@ -1,168 +1,533 @@
-import React, { useState } from 'react';
-import { Heart, CloudRain, ArrowRight, HeartHandshake, Sparkles, Lock } from 'lucide-react';
-
-const App = () => {
-  const [scene, setScene] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
-  const [kissInput, setKissInput] = useState('');
-  const [error, setError] = useState(false);
-
-  const changeScene = (newScene) => {
-    setIsAnimating(true);
-    setTimeout(() => {
-      setScene(newScene);
-      setIsAnimating(false);
-    }, 800);
-  };
-
-  const checkKiss = () => {
-    const validKisses = ['مح', 'محح', 'ممحح', 'ممححح', 'اموح', 'مواح'];
-    if (validKisses.includes(kissInput.trim())) {
-      changeScene(4);
-    } else {
-      setError(true);
-      setKissInput('');
-      setTimeout(() => setError(false), 2000);
-    }
-  };
-
-  return (
-    <div className={`min-h-screen transition-all duration-1000 ease-in-out flex flex-col items-center justify-center p-6 text-center overflow-hidden
-      ${scene === 0 ? 'bg-black text-gray-400' : ''}
-      ${scene === 1 ? 'bg-[#0f172a] text-blue-100' : ''}
-      ${scene === 2 ? 'bg-[#1e1b4b] text-pink-100' : ''}
-      ${scene === 3 ? 'bg-[#f8fafc] text-slate-900' : ''}
-      ${scene === 4 ? 'bg-gradient-to-br from-red-600 to-rose-500 text-white' : ''}
-    `}>
-      
-      {/* Cinematic Transition Overlay */}
-      <div className={`fixed inset-0 bg-black z-50 transition-opacity duration-1000 pointer-events-none ${isAnimating ? 'opacity-100' : 'opacity-0'}`} />
-
-      {/* Scene 0: The Deep Sadness */}
-      {scene === 0 && (
-        <div className="animate-in fade-in zoom-in duration-1000">
-          <CloudRain size={80} className="mx-auto mb-6 opacity-30 animate-bounce" />
-          <h1 className="text-5xl font-extrabold mb-6 tracking-tighter text-white">الدنيا سودة بعيني..</h1>
-          <p className="text-2xl mb-10 font-light italic">"من زعلتي يا زينب، حتى بغداد ضواها انطفى.."</p>
-          <button 
-            onClick={() => changeScene(1)}
-            className="px-12 py-4 bg-white text-black font-bold rounded-full hover:scale-105 active:scale-95 transition-all"
-          >
-            ادخلي لقلبي <ArrowRight className="inline-block mr-2" />
-          </button>
-        </div>
-      )}
-
-      {/* Scene 1: The Iraqi Atab */}
-      {scene === 1 && (
-        <div className="animate-in slide-in-from-right duration-1000 max-w-2xl">
-          <h2 className="text-4xl font-bold mb-8 text-blue-400">يا بعد روحي وهلي</h2>
-          <p className="text-2xl leading-relaxed mb-10 px-4">
-            "تدري الزعل ما يلوك لوجهج الحلو.. إنتي شمعة بيتي وضوه عيوني، شلون يطاوعج قلبج ننام وإحنا متباعدين؟"
-          </p>
-          <button 
-            onClick={() => changeScene(2)}
-            className="bg-blue-600 hover:bg-blue-500 text-white px-12 py-4 rounded-2xl font-bold shadow-lg transition-all"
-          >
-            اسمعيني بعد..
-          </button>
-        </div>
-      )}
-
-      {/* Scene 2: The Apology */}
-      {scene === 2 && (
-        <div className="animate-in zoom-in-up duration-1000 max-w-md">
-          <Heart size={100} fill="#ec4899" className="mx-auto mb-8 text-pink-500 animate-pulse" />
-          <h2 className="text-4xl font-black mb-6">آسف وحقج عليّ</h2>
-          <p className="text-xl mb-10 leading-loose">
-            "لو أدري الوجع يمسج، جان شلته بصدري ولا خليتج تضوجين ثانية وحدة. زينب، إنتي العشق الصافي."
-          </p>
-          <button 
-            onClick={() => changeScene(3)}
-            className="bg-pink-600 hover:bg-pink-500 text-white px-10 py-4 rounded-full font-bold transition-transform"
-          >
-            آخر مرحلة..
-          </button>
-        </div>
-      )}
-
-      {/* Scene 3: The Challenge (The Kiss) */}
-      {scene === 3 && (
-        <div className="animate-in fade-in duration-1000 bg-white p-12 rounded-[40px] shadow-2xl border-t-8 border-rose-600 max-w-sm w-full">
-          <div className="mb-6 inline-block p-4 bg-rose-50 rounded-2xl">
-            <Lock size={40} className="text-rose-600" />
-          </div>
-          <h2 className="text-3xl font-black mb-8 text-slate-800">قفل الصلح</h2>
-          
-          <div className="space-y-8">
-            <div className="relative">
-                <label className="block text-right text-lg font-bold text-slate-700 mb-4 mr-2">بوسني</label>
-                <input 
-                  type="text" 
-                  value={kissInput}
-                  onChange={(e) => setKissInput(e.target.value)}
-                  className={`w-full px-6 py-5 bg-slate-100 border-2 rounded-2xl outline-none text-center text-2xl transition-all ${error ? 'border-red-500 animate-shake' : 'border-transparent focus:border-rose-500'}`}
-                  autoFocus
-                />
-            </div>
-            
-            <button 
-              onClick={checkKiss}
-              className="w-full bg-rose-600 hover:bg-rose-700 text-white py-5 rounded-2xl text-xl font-black shadow-lg shadow-rose-200 transition-all active:scale-95 flex items-center justify-center gap-3"
-            >
-              فتح القفل <HeartHandshake />
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* Scene 4: The Grand Finale */}
-      {scene === 4 && (
-        <div className="animate-in zoom-in duration-1000 relative">
-          <Sparkles size={150} className="text-yellow-200 absolute -top-24 left-1/2 -translate-x-1/2 opacity-40 animate-spin-slow" />
-          <h1 className="text-7xl font-black mb-8 drop-shadow-2xl">فدوة لقلبج! ❤️</h1>
-          <p className="text-3xl mb-12 font-medium">رجعت الروح لجسدي يا زينب</p>
-          
-          <div className="bg-white/10 backdrop-blur-2xl p-10 rounded-[40px] border border-white/20 shadow-2xl max-w-xl mx-auto">
-             <p className="text-2xl leading-relaxed italic">
-               "أوعدج كدام الله وخلقه، ما أخلي الدمعة تنزل من عيونج، وما يفرقنا إلا الموت. إنتي ملكتي وملاكي وعمري كله."
-             </p>
-          </div>
-
-          <div className="mt-12 flex justify-center gap-6">
-             {[1, 2, 3].map((i) => (
-               <div key={i} className="bg-white text-rose-600 p-5 rounded-full animate-bounce shadow-xl" style={{ animationDelay: `${i * 0.2}s` }}>
-                  <Heart fill="currentColor" size={35} />
-               </div>
-             ))}
-          </div>
-        </div>
-      )}
-
-      <style dangerouslySetInnerHTML={{ __html: `
-        @import url('https://fonts.googleapis.com/css2?family=Changa:wght@400;700;800&display=swap');
-        body { font-family: 'Changa', sans-serif; direction: rtl; }
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>عيد ميلاد سعيد زينب</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
         
-        @keyframes spin-slow {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
-        }
-        .animate-spin-slow {
-          animation: spin-slow 15s linear infinite;
+        /* ========================================
+        الروابط والصور الخاصة بيكم
+        ======================================== */
+        :root {
+            /* صورة شاشة القفل */
+            --lockscreen-bg: url('https://i.ibb.co/LvpPRRt/image.jpg'); 
+            
+            /* خلفية محادثة التليكرام */
+            --chat-bg: url('https://images.unsplash.com/photo-1522307837370-cc113a35b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+            
+            /* صورتك الشخصية */
+            --profile-pic: url('https://i.ibb.co/ZSCHYv5/image.jpg');
+
+            /* تم إضافة رابط بصمتك الصوتية هنا مع علامة + للتشغيل المباشر */
+            --voice-note: url('https://jumpshare.com/share/jOQhXp18yka2MZrm6GSA+'); 
         }
 
-        @keyframes shake {
-          0%, 100% { transform: translateX(0); }
-          25% { transform: translateX(-10px); }
-          75% { transform: translateX(10px); }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #1a1a1a;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            touch-action: pan-y;
         }
-        .animate-shake {
-          animation: shake 0.2s ease-in-out 0s 2;
+
+        #phone-frame {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            background: black;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
         }
-      `}} />
+
+        @media (min-width: 600px) {
+            #phone-frame {
+                width: 390px;
+                height: 844px;
+                border-radius: 40px;
+                border: 8px solid #333;
+            }
+        }
+
+        .notification-anim {
+            animation: slideDownFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes slideDownFade {
+            0% { opacity: 0; transform: translateY(-20px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .unlock-anim {
+            animation: unlockScreen 0.6s ease-in-out forwards;
+        }
+
+        @keyframes unlockScreen {
+            0% { transform: scale(1); opacity: 1; filter: blur(0); }
+            100% { transform: scale(1.1); opacity: 0; filter: blur(10px); visibility: hidden; }
+        }
+
+        .chat-bubble-anim {
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            opacity: 0;
+            transform: scale(0.8);
+            transform-origin: top right;
+        }
+
+        @keyframes popIn {
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .typing-dot {
+            animation: typing 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        /* Waveform animation for voice note */
+        .wave-bar {
+            width: 3px;
+            background-color: #3b82f6;
+            border-radius: 3px;
+            transition: height 0.2s ease;
+        }
+        .playing .wave-bar {
+            animation: wave 1s infinite ease-in-out alternate;
+        }
+        .playing .wave-bar:nth-child(2n) { animation-delay: 0.2s; }
+        .playing .wave-bar:nth-child(3n) { animation-delay: 0.4s; }
+        .playing .wave-bar:nth-child(4n) { animation-delay: 0.6s; }
+
+        @keyframes wave {
+            0% { height: 4px; }
+            100% { height: 16px; }
+        }
+
+        ::-webkit-scrollbar {
+            width: 0px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Element: وضعنا الرابط هنا للتشغيل -->
+    <audio id="real-voice-audio" src="https://jumpshare.com/share/jOQhXp18yka2MZrm6GSA+"></audio>
+
+    <div id="phone-frame">
+        
+        <!-- Phase 1: Boot Screen -->
+        <div id="boot-screen" class="absolute inset-0 bg-black flex flex-col items-center justify-center z-50 transition-opacity duration-700">
+            <svg class="w-16 h-16 text-white mb-8" viewBox="0 0 384 512" fill="currentColor">
+                <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/>
+            </svg>
+        </div>
+
+        <!-- Phase 2: Lock Screen & Notifications -->
+        <div id="lock-screen" class="absolute inset-0 bg-[image:var(--lockscreen-bg)] bg-cover bg-center z-40 hidden flex-col opacity-0 transition-opacity duration-1000">
+            <div class="absolute inset-0 bg-black/30 backdrop-blur-[2px]"></div>
+            
+            <!-- Status Bar -->
+            <div class="relative flex justify-between items-center px-6 pt-4 text-white text-xs font-semibold z-10">
+                <span>Zain</span>
+                <div class="flex gap-1.5 items-center">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+                </div>
+            </div>
+
+            <!-- Time & Date -->
+            <div class="relative mt-8 text-center text-white z-10">
+                <div class="w-4 h-4 bg-white/20 rounded-full mx-auto mb-2 flex items-center justify-center backdrop-blur-sm">
+                    <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                </div>
+                <div id="clock" class="text-7xl font-thin tracking-wider shadow-sm drop-shadow-md">12:00</div>
+                <div id="date" class="text-lg mt-1 text-white/90 font-medium drop-shadow-md">الأحد، 12 يوليو</div>
+            </div>
+
+            <!-- Notifications Area -->
+            <div id="notifications-container" class="relative flex-1 mt-6 px-3 flex flex-col gap-2 overflow-y-auto pb-24 pt-2 z-10">
+                <!-- Notifications go here -->
+            </div>
+
+            <!-- Swipe up to unlock -->
+            <div id="unlock-hint" class="absolute bottom-6 left-0 right-0 text-center text-white/90 animate-pulse cursor-pointer z-50 transition-opacity duration-300 opacity-0" onclick="openTelegram()">
+                <div class="w-32 h-1 bg-white rounded-full mx-auto mb-3"></div>
+                <span class="text-sm font-semibold shadow-black drop-shadow-md">اضغطي لفتح الرسائل</span>
+            </div>
+        </div>
+
+        <!-- Phase 3: Telegram Chat Screen -->
+        <div id="telegram-screen" class="absolute inset-0 bg-white z-30 hidden flex-col">
+            <canvas id="confetti-canvas" class="absolute inset-0 pointer-events-none z-50"></canvas>
+
+            <!-- Telegram Header -->
+            <div class="bg-white px-4 pt-10 pb-3 flex items-center shadow-md border-b border-gray-100 relative z-20">
+                <div class="flex items-center gap-3 w-full">
+                    <svg class="w-6 h-6 text-[#0088cc] cursor-pointer" fill="none" stroke="currentColor" viewBox="0 0 24 24" onclick="location.reload()">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                    
+                    <div class="w-10 h-10 rounded-full bg-[image:var(--profile-pic)] bg-cover bg-center border border-gray-200 shadow-sm shrink-0"></div>
+                    
+                    <div class="flex-1">
+                        <div class="font-bold text-gray-900 text-[15px]">فوفو 🤍</div>
+                        <div id="tg-status" class="text-xs text-[#0088cc] font-medium transition-colors duration-300">متصل الآن</div>
+                    </div>
+
+                    <div class="flex gap-4 text-[#0088cc]">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Body -->
+            <div class="flex-1 bg-[image:var(--chat-bg)] bg-cover bg-center p-4 flex flex-col gap-3 overflow-y-auto relative z-10" id="chat-body">
+                <div class="absolute inset-0 bg-black/10 backdrop-blur-[1px]"></div>
+                
+                <div class="relative z-10 text-center my-2">
+                    <span class="bg-black/30 text-white px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-md shadow-sm">اليوم</span>
+                </div>
+            </div>
+
+            <!-- Chat Input -->
+            <div class="bg-[#f0f0f0] px-4 py-2 pb-6 flex items-center gap-3 relative z-20">
+                <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"></path></svg>
+                <div class="flex-1 bg-white rounded-full h-10 px-4 flex items-center border border-gray-200 text-gray-400 text-sm">
+                    رسالة...
+                </div>
+                <div class="w-10 h-10 bg-[#0088cc] rounded-full flex items-center justify-center text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+                </div>
+            </div>
+        </div>
+
     </div>
-  );
-};
 
-export default App;
+    <script>
+        // --- 1. Utilities for Time & Date ---
+        function updateClock() {
+            const now = new Date();
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            hours = hours < 10 ? '0' + hours : hours;
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            document.getElementById('clock').innerText = `${hours}:${minutes}`;
+            
+            const options = { weekday: 'long', month: 'long', day: 'numeric' };
+            document.getElementById('date').innerText = now.toLocaleDateString('ar-IQ', options);
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // --- 2. Sequence Logic & Initial Notifications ---
+        const bootScreen = document.getElementById('boot-screen');
+        const lockScreen = document.getElementById('lock-screen');
+        const notifContainer = document.getElementById('notifications-container');
+        const unlockHint = document.getElementById('unlock-hint');
+        
+        let unlocked = false;
+        let voiceNotePlayed = false;
+
+        window.onload = () => {
+            setTimeout(() => {
+                bootScreen.style.opacity = '0';
+                setTimeout(() => {
+                    bootScreen.style.display = 'none';
+                    lockScreen.style.display = 'flex';
+                    void lockScreen.offsetWidth;
+                    lockScreen.style.opacity = '1';
+
+                    triggerNotifications();
+                }, 700);
+            }, 1000);
+        };
+
+        const notificationMessages = [
+            "زنزونه حب حياتي عبالج دزيتلج هذاك ومادزلج شي جديد افرحج بي؟",
+            "لا بيبي مو يم فوفو هلشي 😉"
+        ];
+
+        function createNotificationHtml(msg) {
+            return `
+            <div class="bg-white/80 backdrop-blur-xl p-3.5 rounded-2xl flex items-center gap-3.5 shadow-lg border border-white/30 notification-anim opacity-0 cursor-pointer" onclick="openTelegram()">
+                <div class="w-10 h-10 bg-[image:var(--profile-pic)] bg-cover bg-center rounded-xl flex items-center justify-center shrink-0 shadow-inner border border-white/50"></div>
+                <div class="flex-1 min-w-0">
+                    <div class="flex justify-between items-center mb-0.5">
+                        <span class="font-bold text-gray-900 text-sm tracking-wide">فوفو 🤍</span>
+                        <span class="text-xs text-gray-600 font-medium">الآن</span>
+                    </div>
+                    <div class="text-sm text-gray-800 truncate font-semibold">${msg}</div>
+                </div>
+            </div>
+            `;
+        }
+
+        function triggerNotifications() {
+            let delay = 1000; 
+            notificationMessages.forEach((msg, index) => {
+                setTimeout(() => {
+                    if(unlocked) return;
+                    const notifElement = document.createElement('div');
+                    notifElement.innerHTML = createNotificationHtml(msg);
+                    notifContainer.appendChild(notifElement.firstElementChild);
+                    notifContainer.scrollTop = notifContainer.scrollHeight;
+
+                    if (index === notificationMessages.length - 1) {
+                        setTimeout(() => {
+                            if(!unlocked) unlockHint.style.opacity = '1';
+                        }, 1000);
+                    }
+                }, delay);
+                delay += 2500;
+            });
+        }
+
+        // --- 3. Telegram Chat Bubbles ---
+        function getChatBubble(msg) {
+            const time = document.getElementById('clock').innerText;
+            return `
+            <div class="flex self-start max-w-[85%] chat-bubble-anim relative z-10">
+                <div class="bg-white text-gray-900 p-3 rounded-2xl rounded-tr-none shadow-md relative text-[15px] font-medium leading-relaxed">
+                    ${msg}
+                    <div class="text-[10px] text-gray-400 text-left mt-1 ms-4 float-left">${time}</div>
+                </div>
+            </div>
+            `;
+        }
+
+        function getTypingBubble() {
+            return `
+            <div class="flex self-start max-w-[85%] chat-bubble-anim relative z-10" id="typing-indicator">
+                <div class="bg-white p-3 rounded-2xl rounded-tr-none shadow-md flex gap-1 items-center h-[42px]">
+                    <div class="w-2 h-2 bg-gray-400 rounded-full typing-dot"></div>
+                    <div class="w-2 h-2 bg-gray-400 rounded-full typing-dot"></div>
+                    <div class="w-2 h-2 bg-gray-400 rounded-full typing-dot"></div>
+                </div>
+            </div>
+            `;
+        }
+
+        function getVoiceNoteBubble() {
+            const time = document.getElementById('clock').innerText;
+            return `
+            <div class="flex self-start max-w-[85%] chat-bubble-anim relative z-10 w-64" id="vn-container">
+                <div class="bg-white p-2 rounded-2xl rounded-tr-none shadow-md flex items-center gap-3 w-full cursor-pointer border border-blue-50" onclick="playVoiceNote(this)">
+                    
+                    <!-- Play Button -->
+                    <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white shrink-0 shadow-sm play-btn transition-transform active:scale-95">
+                        <svg class="w-6 h-6 ml-1 play-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        <svg class="w-6 h-6 pause-icon hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                    </div>
+                    
+                    <!-- Waveform -->
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex items-end gap-[2px] h-6 w-full opacity-60 wave-container">
+                            ${Array(15).fill(0).map(() => `<div class="wave-bar" style="height: ${Math.random() * 12 + 4}px"></div>`).join('')}
+                        </div>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-[11px] text-blue-500 font-semibold" id="vn-time">0:04</span>
+                            <span class="text-[10px] text-gray-400">${time}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        function getCelebrationBubble() {
+            const time = document.getElementById('clock').innerText;
+            return `
+            <div class="flex self-start w-full chat-bubble-anim mt-2 relative z-10">
+                <div class="bg-white/95 backdrop-blur-sm text-gray-900 p-5 rounded-2xl rounded-tr-none shadow-xl border border-pink-200 relative w-full text-center">
+                    <div class="text-6xl mb-3 animate-bounce">🎂</div>
+                    <div class="text-2xl font-bold text-pink-600 mb-2">كل عام وأنتِ بألف خير!</div>
+                    <div class="text-[16px] font-bold text-gray-700 leading-relaxed">
+                        يا أجمل زينب بالدنيا، ويا أحلى صدفة بحياتي.<br>
+                        عسى أيامك كلها فرح، وأبقى أحتفل بيك كل سنة. ❤️
+                    </div>
+                    <div class="text-[10px] text-gray-500 mt-3 text-left border-t border-gray-100 pt-1">${time}</div>
+                </div>
+            </div>
+            `;
+        }
+
+        // --- 4. Open Telegram & Run Advanced Sequence ---
+        function openTelegram() {
+            if (unlocked) return;
+            unlocked = true;
+
+            lockScreen.classList.add('unlock-anim');
+            
+            setTimeout(() => {
+                lockScreen.style.display = 'none';
+                
+                const tgScreen = document.getElementById('telegram-screen');
+                tgScreen.style.display = 'flex';
+                
+                const chatBody = document.getElementById('chat-body');
+                const tgStatus = document.getElementById('tg-status');
+
+                // 1. Load initial notifications
+                notificationMessages.forEach(msg => {
+                    chatBody.insertAdjacentHTML('beforeend', getChatBubble(msg));
+                });
+                chatBody.scrollTop = chatBody.scrollHeight;
+
+                // 2. Typing "Put headphones..."
+                setTimeout(() => {
+                    tgStatus.innerText = 'يكتب...';
+                    tgStatus.classList.add('text-pink-500');
+                    chatBody.insertAdjacentHTML('beforeend', getTypingBubble());
+                    chatBody.scrollTop = chatBody.scrollHeight;
+
+                    // 3. Send "Put headphones..."
+                    setTimeout(() => {
+                        document.getElementById('typing-indicator').remove();
+                        chatBody.insertAdjacentHTML('beforeend', getChatBubble("حطي سماعات 🎧 وأسمعي..."));
+                        chatBody.scrollTop = chatBody.scrollHeight;
+                        
+                        // 4. Recording voice message...
+                        setTimeout(() => {
+                            tgStatus.innerText = 'يسجل مقطعاً صوتياً...';
+                            tgStatus.innerHTML = '<span class="flex items-center gap-1"><svg class="w-3 h-3 animate-pulse" fill="currentColor" viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5-3c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg> يسجل مقطعاً صوتياً...</span>';
+                            
+                            chatBody.insertAdjacentHTML('beforeend', getTypingBubble());
+                            chatBody.scrollTop = chatBody.scrollHeight;
+
+                            // 5. Send Voice Note
+                            setTimeout(() => {
+                                document.getElementById('typing-indicator').remove();
+                                tgStatus.innerText = 'متصل الآن';
+                                tgStatus.classList.remove('text-pink-500');
+                                
+                                chatBody.insertAdjacentHTML('beforeend', getVoiceNoteBubble());
+                                chatBody.scrollTop = chatBody.scrollHeight;
+
+                            }, 3500);
+
+                        }, 1000);
+
+                    }, 2000);
+
+                }, 1000);
+
+            }, 600);
+        }
+
+        // --- 5. Voice Note Play Logic ---
+        function playVoiceNote(element) {
+            if(voiceNotePlayed) return; 
+            voiceNotePlayed = true;
+
+            const chatBody = document.getElementById('chat-body');
+            const tgStatus = document.getElementById('tg-status');
+            const audioEl = document.getElementById('real-voice-audio');
+
+            // Visual changes to Voice Note
+            element.classList.add('playing');
+            element.querySelector('.play-icon').classList.add('hidden');
+            element.querySelector('.pause-icon').classList.remove('hidden');
+            element.querySelector('.wave-container').style.opacity = '1';
+            
+            // Play real audio
+            audioEl.play().catch(e => console.log("Audio play blocked", e));
+
+            // إيقاف حركة الموجات لما يخلص الصوت
+            audioEl.onended = () => {
+                element.classList.remove('playing');
+                element.querySelector('.play-icon').classList.remove('hidden');
+                element.querySelector('.pause-icon').classList.add('hidden');
+                element.querySelector('.wave-container').style.opacity = '0.6';
+            };
+
+            // Start celebration sequence after they click play
+            setTimeout(() => {
+                tgStatus.innerText = 'يكتب...';
+                tgStatus.classList.add('text-pink-500');
+                chatBody.insertAdjacentHTML('beforeend', getTypingBubble());
+                chatBody.scrollTop = chatBody.scrollHeight;
+
+                setTimeout(() => {
+                    document.getElementById('typing-indicator').remove();
+                    tgStatus.innerText = 'متصل الآن';
+                    tgStatus.classList.remove('text-pink-500');
+                    
+                    chatBody.insertAdjacentHTML('beforeend', getCelebrationBubble());
+                    chatBody.scrollTop = chatBody.scrollHeight;
+                    
+                    initConfetti();
+                    
+                }, 2000);
+            }, 1500); 
+        }
+
+        // --- 6. Confetti System ---
+        function initConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+
+            const particles = [];
+            const colors = ['#f472b6', '#c084fc', '#fb7185', '#fbbf24', '#38bdf8']; 
+
+            for (let i = 0; i < 150; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height - 50,
+                    w: Math.random() * 8 + 4,
+                    h: Math.random() * 8 + 4,
+                    c: colors[Math.floor(Math.random() * colors.length)],
+                    vy: Math.random() * 4 + 2,
+                    vx: Math.random() * 2 - 1,
+                    rot: Math.random() * 360,
+                    rotSpeed: Math.random() * 5 - 2.5
+                });
+            }
+
+            function render() {
+                requestAnimationFrame(render);
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                particles.forEach(p => {
+                    p.y += p.vy;
+                    p.x += p.vx;
+                    p.rot += p.rotSpeed;
+
+                    if (p.y > canvas.height) {
+                        p.y = -10;
+                        p.x = Math.random() * canvas.width;
+                    }
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot * Math.PI / 180);
+                    ctx.fillStyle = p.c;
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                });
+            }
+            render();
+            
+            window.addEventListener('resize', () => {
+                canvas.width = canvas.offsetWidth;
+                canvas.height = canvas.offsetHeight;
+            });
+        }
+    </script>
+</body>
+</html>
+
 
